@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sistem Arsip Digital</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+body{
+  background: linear-gradient(135deg, #1c1c1e, #2c3e50, #34495e);
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  color:white;
+}
+
+.container{
+  width:95%;
+  max-width:1200px;
+}
+
+/* CARD */
+.card{
+  background: rgba(255,255,255,0.1);
+  backdrop-filter: blur(20px);
+  border-radius:25px;
+  padding:40px;
+  box-shadow:0 15px 40px rgba(0,0,0,0.4);
+  border:1px solid rgba(255,255,255,0.2);
+  animation:fadeIn 0.6s ease;
+}
+
+h1,h2{
+  text-align:center;
+  margin-bottom:25px;
+  font-weight:600;
+  letter-spacing:1px;
+}
+
+/* INPUT */
+input{
+  width:100%;
+  padding:14px;
+  margin:10px 0;
+  border:none;
+  border-radius:12px;
+  outline:none;
+  background: rgba(255,255,255,0.12);
+  color:white;
+  font-size:14px;
+}
+
+input::placeholder{
+  color: rgba(255,255,255,0.6);
+}
+
+/* BUTTON */
+button{
+  padding:12px 18px;
+  border:none;
+  border-radius:12px;
+  cursor:pointer;
+  transition:0.3s;
+  font-weight:600;
+}
+
+.btn-primary{
+  background: linear-gradient(45deg, #00d4ff, #0066cc);
+  color:white;
+}
+
+.btn-primary:hover{
+  transform:translateY(-3px);
+  box-shadow:0 8px 25px rgba(0,212,255,0.5);
+}
+
+.btn-danger{
+  background:#ff5e57;
+  color:white;
+}
+
+.btn-danger:hover{
+  background:#e84342;
+}
+
+.hidden{
+  display:none;
+}
+
+/* ICON MENU */
+.icon-grid{
+  display:flex;
+  justify-content:center;
+  gap:80px;
+  margin-top:40px;
+  flex-wrap:wrap;
+}
+
+.icon-wrapper{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:15px;
+}
+
+.icon-box{
+  width:160px;
+  height:160px;
+  border-radius:50%;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  cursor:pointer;
+  transition:0.4s ease;
+  background: radial-gradient(circle,#1f3b4d,#1c1c1e);
+  box-shadow:0 15px 35px rgba(0,0,0,0.6);
+}
+
+.icon-box i{
+  font-size:65px;
+  color:white;
+  transition:0.4s ease;
+}
+
+.icon-box:hover{
+  transform:translateY(-10px) scale(1.05);
+  background: radial-gradient(circle, #1abc9c, #16a085);
+}
+
+.icon-box:hover i{
+  transform:scale(1.2);
+  color:#ffffff;
+}
+
+.icon-label{
+  font-weight:600;
+  font-size:18px;
+}
+
+/* SUBMENU */
+.submenu{
+  margin-top:30px;
+  display:none;
+  animation:slideDown 0.4s ease;
+}
+
+.submenu button{
+  width:100%;
+  margin:6px 0;
+  background: linear-gradient(45deg,#00d4ff,#0066cc);
+  color:white;
+}
+
+/* TABLE */
+table{
+  width:100%;
+  border-collapse:collapse;
+  margin-top:25px;
+  background:#2c3e50;
+  color:white;
+  border-radius:15px;
+  overflow:hidden;
+}
+
+th{
+  background:#34495e;
+  color:#ecf0f1;
+}
+
+th,td{
+  padding:12px;
+  text-align:center;
+}
+
+tr:nth-child(even){
+  background:#2c3e50;
+}
+
+tr:nth-child(odd){
+  background:#34495e;
+}
+
+img.preview{
+  width:70px;
+  border-radius:8px;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+img.preview:hover{
+  transform:scale(1.1);
+}
+
+/* ZOOM */
+#zoomOverlay{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.85);
+  display:none;
+  justify-content:center;
+  align-items:center;
+  z-index:9999;
+  animation:fadeIn 0.3s ease;
+}
+
+#zoomOverlay img{
+  max-width:80%;
+  max-height:80%;
+  border-radius:12px;
+  box-shadow:0 0 40px rgba(255,255,255,0.3);
+}
+
+#closeZoom{
+  position:absolute;
+  top:30px;
+  left:30px;
+  width:55px;
+  height:55px;
+  border-radius:50%;
+  border:none;
+  background:white;
+  font-size:22px;
+  cursor:pointer;
+  box-shadow:0 6px 20px rgba(0,0,0,0.6);
+  transition:0.3s;
+}
+
+#closeZoom:hover{
+  transform:scale(1.1);
+}
+
+@keyframes fadeIn{
+  from{opacity:0; transform:translateY(15px);}
+  to{opacity:1; transform:translateY(0);}
+}
+
+@keyframes slideDown{
+  from{opacity:0; transform:translateY(-10px);}
+  to{opacity:1; transform:translateY(0);}
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<!-- LOGIN -->
+<div id="loginPage" class="card">
+<h1>Sistem Arsip Digital</h1>
+<input type="text" id="username" placeholder="Username">
+<input type="password" id="password" placeholder="Password">
+<button class="btn-primary" onclick="login()">Login</button>
+</div>
+
+<!-- MAIN MENU -->
+<div id="mainPage" class="card hidden">
+<h1>Menu Utama</h1>
+
+<div class="icon-grid">
+<div class="icon-wrapper">
+<div class="icon-box" onclick="toggleMenu('suratMenu')">
+<i class="fa-solid fa-envelope"></i>
+</div>
+<div class="icon-label">SURAT</div>
+</div>
+
+<div class="icon-wrapper">
+<div class="icon-box" onclick="toggleMenu('ditMenu')">
+<i class="fa-solid fa-building"></i>
+</div>
+<div class="icon-label">DIR</div>
+</div>
+
+<div class="icon-wrapper">
+<div class="icon-box" onclick="toggleMenu('alopamMenu')">
+<i class="fa-solid fa-folder-open"></i>
+</div>
+<div class="icon-label">ALOPAM BMN</div>
+</div>
+</div>
+
+<div id="suratMenu" class="submenu">
+<button onclick="openModule('Arsip Surat')">Arsip Surat</button>
+<button onclick="openModule('Scan Rumpis')">Scan Rumpis</button>
+<button onclick="openModule('Scan SK Tanah')">Scan SK Tanah</button>
+<button onclick="openModule('Scan SK Tanah')">Scan Kepemilikan kendaraan</button>
+<button onclick="openModule('Scan SK Tanah')">Laporan keuangan</button>
+</div>
+
+<div id="ditMenu" class="submenu">
+<button onclick="openModule('Gedung A')">Gedung A</button>
+<button onclick="openModule('Gedung B')">Gedung B</button>
+<button onclick="openModule('Gedung B')">Gedung C</button>
+</div>
+
+<div id="alopamMenu" class="submenu">
+<button onclick="openModule('Meteo')">Meteo</button>
+<button onclick="openModule('Geofisika')">Geofisika</button>
+<button onclick="openModule('Geofisika')">Inskal</button>
+</div>
+</div>
+
+<!-- MODULE -->
+<div id="modulePage" class="card hidden">
+<h2 id="moduleTitle"></h2>
+
+<input type="text" id="judul" placeholder="Judul">
+<input type="text" id="keterangan" placeholder="Keterangan">
+<input type="file" id="fileUpload" accept=".jpg,.jpeg,.png,.gif,.pdf,.doc,.docx,.xls,.xlsx">
+<button class="btn-primary" onclick="addData()">Simpan</button>
+
+<table>
+<thead>
+<tr>
+<th>Judul</th>
+<th>Keterangan</th>
+<th>File</th>
+<th>Aksi</th>
+</tr>
+</thead>
+<tbody id="dataTable"></tbody>
+</table>
+
+<br>
+<button class="btn-primary" onclick="backToMenu()">Kembali</button>
+</div>
+
+</div>
+
+<!-- ZOOM -->
+<div id="zoomOverlay">
+<button id="closeZoom">←</button>
+<img id="zoomedImage">
+</div>
+
+<script>
+let currentModule="";
+let editIndex=-1;
+
+function login(){
+if(username.value==="admin" && password.value==="123"){
+loginPage.classList.add("hidden");
+mainPage.classList.remove("hidden");
+}else{
+alert("Login Salah");
+}
+}
+
+function toggleMenu(id){
+document.querySelectorAll(".submenu").forEach(m=>m.style.display="none");
+document.getElementById(id).style.display="block";
+}
+
+function openModule(name){
+currentModule=name;
+mainPage.classList.add("hidden");
+modulePage.classList.remove("hidden");
+moduleTitle.innerText=name;
+loadData();
+}
+
+function backToMenu(){
+modulePage.classList.add("hidden");
+mainPage.classList.remove("hidden");
+}
+
+function getData(){
+return JSON.parse(localStorage.getItem(currentModule))||[];
+}
+
+function saveData(data){
+localStorage.setItem(currentModule,JSON.stringify(data));
+}
+
+function addData(){
+let jud=judul.value;
+let ket=keterangan.value;
+let file=fileUpload.files[0];
+if(!jud) return alert("Judul wajib diisi");
+
+let reader=new FileReader();
+reader.onload=function(){
+  let data=getData();
+  let fileType = file ? (file.type.startsWith('image') ? 'image' : 'other') : '';
+  let item = {
+    judul: jud,
+    ket: ket,
+    fileName: file ? file.name : '',
+    fileData: reader.result,
+    fileType: fileType
+  };
+  if(editIndex > -1){ 
+    data[editIndex] = item; 
+    editIndex = -1; 
+  } else { 
+    data.push(item); 
+  }
+  saveData(data);
+  loadData();
+  judul.value = "";
+  keterangan.value = "";
+  fileUpload.value = "";
+};
+if(file) reader.readAsDataURL(file);
+else reader.onload();
+}
+
+function loadData(){
+let data=getData();
+dataTable.innerHTML="";
+data.forEach((d,i)=>{
+  let fileHtml = '';
+  if(d.fileType === 'image'){
+    fileHtml = '<img class="preview" src="'+d.fileData+'">';
+  } else if(d.fileType === 'other'){
+    fileHtml = '<a href="'+d.fileData+'" target="_blank">'+d.fileName+'</a>';
+  }
+  dataTable.innerHTML+=`
+<tr>
+<td>${d.judul}</td>
+<td>${d.ket}</td>
+<td>${fileHtml}</td>
+<td>
+<button class="btn-primary" onclick="editData(${i})">Edit</button>
+<button class="btn-danger" onclick="deleteData(${i})">Hapus</button>
+</td>
+</tr>`;
+});
+}
+
+function editData(i){
+let data=getData();
+judul.value=data[i].judul;
+keterangan.value=data[i].ket;
+editIndex=i;
+}
+
+function deleteData(i){
+let data=getData();
+data.splice(i,1);
+saveData(data);
+loadData();
+}
+
+document.addEventListener("click", function(e){
+if(e.target.classList.contains("preview")){
+zoomOverlay.style.display="flex";
+zoomedImage.src=e.target.src;
+}
+});
+
+closeZoom.onclick=function(){
+zoomOverlay.style.display="none";
+};
+</script>
+
+</body>
+</html>
